@@ -1,0 +1,15 @@
+    # Create new user
+    new_user = {
+        "id": max([u['id'] for u in users]) + 1 if users else 1,
+        "name": data['name'],
+        "email": data['email'],
+        "age": data.get('age', 0)
+    }
+    
+    users.append(new_user)
+    
+    return jsonify({
+        "status": "success",
+        "message": "User created successfully",
+        "data": new_user
+    }), 201
